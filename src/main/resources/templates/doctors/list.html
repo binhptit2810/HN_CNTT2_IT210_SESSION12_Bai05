@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Management - Doctors</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border: 1px solid #d0d0d0; padding: 8px; text-align: left; }
+        th { background: #f3f6fb; }
+        .toolbar { display: flex; gap: 10px; margin: 12px 0; align-items: center; }
+        .msg { color: #0a7a2f; }
+        .err { color: #b32020; }
+        img.avatar { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+        .meta { color: #666; margin-top: 4px; }
+    </style>
+</head>
+<body>
+<h1>Medical Management System - Doctor Edition</h1>
+<p class="meta" th:text="'Running on port: ' + ${serverPort} + ' | context path: ' + ${contextPath}"></p>
+
+<div class="toolbar">
+    <form th:action="@{/doctors}" method="get">
+        <label for="phone">Tim theo so dien thoai:</label>
+        <input id="phone" name="phone" type="text" th:value="${searchPhone}" placeholder="VD: 0901002001">
+        <button type="submit">Tim</button>
+        <a th:href="@{/doctors}">Xoa loc</a>
+    </form>
+    <a th:href="@{/doctors/new}">+ Them moi bac si</a>
+</div>
+
+<p class="msg" th:if="${message}" th:text="${message}"></p>
+<p class="err" th:if="${error}" th:text="${error}"></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>Avatar</th>
+        <th>Ma bac si</th>
+        <th>Ten</th>
+        <th>Chuyen khoa</th>
+        <th>Nam kinh nghiem</th>
+        <th>So dien thoai</th>
+        <th>Dia chi</th>
+        <th>Ngay vao lam</th>
+        <th>Hanh dong</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(doctors)}">
+        <td colspan="9">Khong co du lieu bac si.</td>
+    </tr>
+    <tr th:each="doctor : ${doctors}">
+        <td>
+            <img class="avatar" th:src="${avatarBasePath + doctor.avatar}" alt="doctor-avatar">
+        </td>
+        <td th:text="${doctor.doctorId}"></td>
+        <td th:text="${doctor.name}"></td>
+        <td th:text="${doctor.specialty}"></td>
+        <td th:text="${doctor.yearsExperience}"></td>
+        <td th:text="${doctor.phone}"></td>
+        <td th:text="${doctor.address}"></td>
+        <td th:text="${doctor.startDate}"></td>
+        <td>
+            <a th:href="@{/doctors/{id}/edit(id=${doctor.doctorId})}">Sua</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
+
